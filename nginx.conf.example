@@ -3,8 +3,26 @@ server {
     server_name soundsoftheworld.org;
     root /usr/share/nginx/html;
     index index.html;
+    client_max_body_size 80m;
 
     location ~ \.php$ { deny all; }
+
+    location /api/admin/ {
+        proxy_pass http://sounds-admin:8787;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Postcard AR is its own page, not the globe SPA.
+    location = /ar {
+        return 302 /ar/;
+    }
+
+    location /ar/ {
+        try_files $uri $uri/ /ar/index.html;
+    }
 
     # Full + light share the same SPA; /light turns motion off in the app
     location / {

@@ -1,4 +1,5 @@
 import { CATEGORIES } from "../categories"
+import { useLocale } from "../LocaleContext"
 import type { CategoryId, Sound } from "../types"
 
 interface Props {
@@ -7,17 +8,17 @@ interface Props {
   enabled: CategoryId[]
   light?: boolean
   onToggle: (id: CategoryId) => void
-  onClose: () => void
 }
 
-export function SidePanel({ open, sounds, enabled, light = false, onToggle, onClose }: Props) {
+export function SidePanel({ open, sounds, enabled, light = false, onToggle }: Props) {
+  const { t, category } = useLocale()
   const showingAll = enabled.length === 0
 
   return (
     <aside
       className={open ? "panel is-open" : "panel"}
       aria-hidden={!open}
-      aria-label="About Sounds of the World"
+      aria-label={t("about")}
     >
       <div className="panel-scroll">
         <div className="brand" aria-label="Sounds of the World">
@@ -33,43 +34,41 @@ export function SidePanel({ open, sounds, enabled, light = false, onToggle, onCl
             aria-hidden="true"
           />
         </div>
-        <p className="lede">
-          A map made to share the sonorous wealth of the planet. Street music,
-          soundscapes, nature, prayers and poems, recorded close to home and
-          far from it.
-        </p>
+        <p className="lede">{t("lede")}</p>
 
         <div className="cat-head">
-          <h2>Listen by place</h2>
+          <h2>{t("listenByPlace")}</h2>
           {showingAll ? (
-            <p className="cat-note">Every recording is on the globe.</p>
+            <p className="cat-note">{t("everyRecording")}</p>
           ) : (
             <p className="cat-note">
-              {enabled.length === 1 ? "One layer" : `${enabled.length} layers`}{" "}
-              lit. Turn them all off to see the whole archive.
+              {enabled.length === 1
+                ? t("oneLayer")
+                : t("nLayers", { n: enabled.length })}
             </p>
           )}
         </div>
 
         <ul className="cats">
-          {CATEGORIES.map((category) => {
-            const count = sounds.filter((sound) => sound.category === category.id).length
-            const active = showingAll || enabled.includes(category.id)
+          {CATEGORIES.map((item) => {
+            const count = sounds.filter((sound) => sound.category === item.id).length
+            const active = showingAll || enabled.includes(item.id)
+            const copy = category(item.id)
             return (
-              <li key={category.id}>
+              <li key={item.id}>
                 <button
                   type="button"
                   className={active ? "cat is-on" : "cat"}
                   aria-pressed={active}
-                  onClick={() => onToggle(category.id)}
+                  onClick={() => onToggle(item.id)}
                 >
-                  <span className="cat-dot" style={{ background: category.color }} />
+                  <span className="cat-dot" style={{ background: item.color }} />
                   <span className="cat-copy">
                     <span className="cat-label">
-                      {category.label}
+                      {copy.label}
                       <em>{count}</em>
                     </span>
-                    <span className="cat-blurb">{category.blurb}</span>
+                    <span className="cat-blurb">{copy.blurb}</span>
                   </span>
                 </button>
               </li>
@@ -80,49 +79,77 @@ export function SidePanel({ open, sounds, enabled, light = false, onToggle, onCl
 
       <footer className="panel-foot">
         <div className="social">
-          <a href="https://instagram.com/_soundsoftheworld_" target="_blank" rel="noreferrer">
+          <a
+            href="https://instagram.com/_soundsoftheworld_"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+          >
             <img src="/img/ig.png" alt="" />
-            Instagram
           </a>
-          <a href="https://soundcloud.com/sounds_of_the_world" target="_blank" rel="noreferrer">
+          <a
+            href="https://soundcloud.com/sounds_of_the_world"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="SoundCloud"
+            title="SoundCloud"
+          >
             <img src="/img/soundcloud.png" alt="" />
-            SoundCloud
           </a>
         </div>
-        <p>
-          Field recordings by{" "}
-          <a href="https://b1tdreamer.me" target="_blank" rel="noreferrer">
-            b1tdreamer
-          </a>
-          . Shared under{" "}
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">
-            CC BY-SA
-          </a>
-          .
+        <p className="panel-credit">
+          {creditParts(t)}
         </p>
-        <p>
+        <p className="panel-mode">
           {light ? (
             <>
-              Want the full motion?{" "}
-              <a href={`/${window.location.hash}`} title="Full animated globe">
-                Open the animated version
+              {t("wantMotion")}{" "}
+              <a href={`/${window.location.hash}`} title={t("openAnimated")}>
+                {t("openAnimated")}
               </a>
               .
             </>
           ) : (
             <>
-              Prefer a quieter page?{" "}
-              <a href={`/light/${window.location.hash}`} title="Same archive, no animations">
-                Open the light version
+              {t("preferQuiet")}{" "}
+              <a href={`/light/${window.location.hash}`} title={t("openLight")}>
+                {t("openLight")}
               </a>
               .
             </>
           )}
         </p>
-        <button type="button" className="text-close" onClick={onClose}>
-          Hide this panel
-        </button>
       </footer>
     </aside>
+  )
+}
+
+function creditParts(translate: (key: string) => string) {
+  const template = translate("credit")
+  const author = (
+    <a href="https://b1tdreamer.me" target="_blank" rel="noreferrer">
+      b1tdreamer
+    </a>
+  )
+  const license = (
+    <a
+      href="https://creativecommons.org/licenses/by-sa/4.0/"
+      target="_blank"
+      rel="noreferrer"
+    >
+      CC BY-SA
+    </a>
+  )
+  const [beforeAuthor = "", afterAuthor = ""] = template.split("{author}")
+  const [mid = "", afterLicense = ""] = afterAuthor.split("{license}")
+  return (
+    <>
+      {beforeAuthor}
+      {author}
+      {mid}
+      {license}
+      {afterLicense}
+    </>
   )
 }

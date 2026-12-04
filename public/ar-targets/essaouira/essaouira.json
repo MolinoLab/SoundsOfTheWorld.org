@@ -1,0 +1,23 @@
+{
+  "imagePath": "/ar-targets/essaouira/essaouira_luminance.jpg",
+  "metadata": null,
+  "name": "essaouira",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 240,
+    "width": 1080,
+    "height": 1440,
+    "isRotated": true,
+    "originalWidth": 1080,
+    "originalHeight": 1920
+  },
+  "resources": {
+    "originalImage": "essaouira_original.jpg",
+    "croppedImage": "essaouira_cropped.jpg",
+    "thumbnailImage": "essaouira_thumbnail.jpg",
+    "luminanceImage": "essaouira_luminance.jpg"
+  },
+  "created": 1796398119172,
+  "updated": 1796398119172
+}

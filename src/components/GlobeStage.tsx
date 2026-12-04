@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useCallback,
   useEffect,
   useImperativeHandle,
   useMemo,
@@ -8,6 +9,7 @@ import {
 } from "react"
 import Globe, { type GlobeMethods } from "react-globe.gl"
 import { categoryById } from "../categories"
+import type { Locale } from "../i18n"
 import type { Sound } from "../types"
 
 export interface GlobeHandle {
@@ -23,6 +25,7 @@ interface Props {
   sounds: Sound[]
   selectedId: string | null
   onSelect: (sound: Sound) => void
+  locale?: Locale
   /** Quiet presentation: no camera tweens, auto-rotate, intro or rings. */
   light?: boolean
 }
@@ -32,14 +35,20 @@ function prefersReducedMotion(): boolean {
 }
 
 export const GlobeStage = forwardRef<GlobeHandle, Props>(function GlobeStage(
-  { sounds, selectedId, onSelect, light = false },
+  { sounds, selectedId, onSelect, locale = "en", light = false },
   ref,
 ) {
   const globeRef = useRef<GlobeMethods | undefined>(undefined)
   const onSelectRef = useRef(onSelect)
   const lightRef = useRef(light)
+  const localeRef = useRef(locale)
+  const selectedIdRef = useRef(selectedId)
+  const soundsRef = useRef(sounds)
   const ready = useRef(false)
   const queued = useRef<{ lat: number; lng: number } | null>(null)
+  const orbitRaf = useRef(0)
+  const orbitAngle = useRef(0)
+  const flyingUntil = useRef(0)
   const size = useViewport()
   const quiet = light || prefersReducedMotion()
 
@@ -49,24 +58,34 @@ export const GlobeStage = forwardRef<GlobeHandle, Props>(function GlobeStage(
 
   useEffect(() => {
     lightRef.current = light
+    localeRef.current = locale
+    selectedIdRef.current = selectedId
+    soundsRef.current = sounds
+  }, [light, locale, selectedId, sounds])
+
+  useEffect(() => {
+    lightRef.current = light
     const globe = globeRef.current
     if (!globe || !ready.current) return
     const controls = globe.controls()
-    controls.autoRotate = !light && !prefersReducedMotion()
-    controls.enableDamping = !light
-  }, [light])
+    const silent = light || prefersReducedMotion()
+    // Full-globe spin only when nothing is selected
+    controls.autoRotate = !silent && !selectedId
+    controls.enableDamping = !silent
+  }, [light, selectedId])
 
   const markers = useMemo<Marker[]>(
     () =>
       sounds.map((sound) => ({
         ...sound,
+        name: locale === "es" ? (sound.nameEs ?? sound.name) : sound.name,
+        location:
+          locale === "es" ? (sound.locationEs ?? sound.location) : sound.location,
         color: categoryById(sound.category).color,
         selected: sound.id === selectedId,
       })),
-    [sounds, selectedId],
+    [sounds, selectedId, locale],
   )
-
-  const selected = markers.find((marker) => marker.selected) ?? null
 
   function flyTo(lat: number, lng: number) {
     const globe = globeRef.current
@@ -77,14 +96,75 @@ export const GlobeStage = forwardRef<GlobeHandle, Props>(function GlobeStage(
     const controls = globe.controls()
     const silent = lightRef.current || prefersReducedMotion()
     controls.autoRotate = false
-    const duration = silent ? 0 : 1600
-    globe.pointOfView({ lat, lng, altitude: 0.68 }, duration)
+    orbitAngle.current = 0
+    if (silent) {
+      flyingUntil.current = 0
+      globe.pointOfView({ lat, lng, altitude: 0.68 }, 0)
+      return
+    }
+    // Short arc: lift a little, then settle on the point
+    const from = globe.pointOfView()
+    const lift = Math.min(1.55, Math.max((from.altitude ?? 1) + 0.35, 1.05))
+    flyingUntil.current = Date.now() + 1500
+    globe.pointOfView({ lat, lng, altitude: lift }, 750)
     window.setTimeout(() => {
-      if (!lightRef.current && !prefersReducedMotion()) controls.autoRotate = true
-    }, duration + 120)
+      globe.pointOfView({ lat, lng, altitude: 0.68 }, 750)
+    }, 750)
   }
 
   useImperativeHandle(ref, () => ({ flyTo }), [])
+
+  // Local orbit around the selected POI while listening
+  useEffect(() => {
+    const globe = globeRef.current
+    if (!globe || !ready.current) return
+
+    cancelAnimationFrame(orbitRaf.current)
+
+    const silent = light || prefersReducedMotion()
+    const controls = globe.controls()
+
+    if (!selectedId || silent) {
+      controls.autoRotate = !silent
+      return
+    }
+
+    controls.autoRotate = false
+    const sound = sounds.find((item) => item.id === selectedId)
+    if (!sound) return
+
+    // Barely-there drift so the scene does not feel locked, without circling the POI
+    const radiusLat = 0.12
+    const radiusLng = 0.22
+    const speed = 0.0022
+    let last = performance.now()
+
+    const tick = (now: number) => {
+      const currentId = selectedIdRef.current
+      const current = soundsRef.current.find((item) => item.id === currentId)
+      if (!current || lightRef.current || prefersReducedMotion()) return
+
+      if (now < flyingUntil.current) {
+        last = now
+        orbitRaf.current = requestAnimationFrame(tick)
+        return
+      }
+
+      const dt = Math.min(40, now - last)
+      last = now
+      orbitAngle.current += speed * (dt / 16.67)
+      const t = orbitAngle.current
+      globe.pointOfView({
+        lat: current.lat + Math.sin(t) * radiusLat,
+        lng: current.lng + Math.cos(t) * radiusLng,
+        altitude: 0.68,
+      })
+      orbitRaf.current = requestAnimationFrame(tick)
+    }
+
+    orbitRaf.current = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(orbitRaf.current)
+  }, [selectedId, sounds, light])
 
   function onReady() {
     const globe = globeRef.current
@@ -92,10 +172,10 @@ export const GlobeStage = forwardRef<GlobeHandle, Props>(function GlobeStage(
     ready.current = true
     const controls = globe.controls()
     const silent = lightRef.current || prefersReducedMotion()
-    controls.autoRotate = !silent
-    controls.autoRotateSpeed = 0.42
+    controls.autoRotate = !silent && !selectedIdRef.current
+    controls.autoRotateSpeed = 0.22
     controls.enableDamping = !silent
-    controls.dampingFactor = 0.08
+    controls.dampingFactor = 0.06
     globe.pointOfView({ lat: 14, lng: 12, altitude: 2.35 })
     const pending = queued.current
     if (pending) {
@@ -103,6 +183,12 @@ export const GlobeStage = forwardRef<GlobeHandle, Props>(function GlobeStage(
       flyTo(pending.lat, pending.lng)
     }
   }
+
+  // Stable identity — a new function each render would wipe and recreate every pin
+  const makePin = useCallback(
+    (datum: object) => pinElement(datum as Marker, onSelectRef),
+    [],
+  )
 
   return (
     <div className="globe-wrap">
@@ -119,41 +205,16 @@ export const GlobeStage = forwardRef<GlobeHandle, Props>(function GlobeStage(
         atmosphereAltitude={0.18}
         animateIn={!quiet}
         onGlobeReady={onReady}
-        pointsData={markers}
-        pointLat="lat"
-        pointLng="lng"
-        pointColor="color"
-        pointAltitude={0.012}
-        pointRadius={0.7}
-        pointResolution={quiet ? 6 : 12}
-        pointsMerge={false}
         htmlElementsData={markers}
         htmlLat="lat"
         htmlLng="lng"
-        htmlAltitude={0.02}
-        htmlTransitionDuration={quiet ? 0 : 350}
-        htmlElement={(datum) => pinElement(datum as Marker, onSelectRef)}
-        onPointClick={(point) => onSelectRef.current(point as Sound)}
-        ringsData={quiet ? [] : selected ? [selected] : []}
-        ringLat="lat"
-        ringLng="lng"
-        ringColor={(datum: object) => fade((datum as Marker).color)}
-        ringMaxRadius={5.5}
-        ringPropagationSpeed={2.2}
-        ringRepeatPeriod={1100}
-        ringAltitude={0.012}
+        htmlAltitude={0.01}
+        htmlTransitionDuration={0}
+        htmlElement={makePin}
       />
     </div>
   )
 })
-
-function fade(hex: string): (t: number) => string {
-  const value = hex.replace("#", "")
-  const r = Number.parseInt(value.slice(0, 2), 16)
-  const g = Number.parseInt(value.slice(2, 4), 16)
-  const b = Number.parseInt(value.slice(4, 6), 16)
-  return (t: number) => `rgba(${r}, ${g}, ${b}, ${Math.max(0, 1 - t).toFixed(3)})`
-}
 
 function pinElement(
   marker: Marker,
@@ -161,11 +222,20 @@ function pinElement(
 ): HTMLButtonElement {
   const button = document.createElement("button")
   button.type = "button"
+  // Root must not animate transform — CSS2D sets it every frame to stick to the globe
   button.className = marker.selected ? "pin is-selected" : "pin"
-  button.style.color = marker.color
-  button.style.background = marker.color
+  button.style.setProperty("--pin-color", marker.color)
   button.setAttribute("aria-label", `${marker.name}, ${marker.location}`)
-  button.title = `${marker.name} — ${marker.location}`
+
+  const dot = document.createElement("span")
+  dot.className = "pin-dot"
+  button.appendChild(dot)
+
+  const label = document.createElement("span")
+  label.className = "pin-title"
+  label.textContent = marker.name
+  button.appendChild(label)
+
   button.addEventListener("click", (event) => {
     event.stopPropagation()
     onSelectRef.current(marker)

@@ -9,7 +9,6 @@
       "lat": 14.315827,
       "lng": 7.767613,
       "category": "people-praying",
-      "audioId": 597835452,
       "tags": [
         "praying",
         "islam",
@@ -17,7 +16,11 @@
         "niger"
       ],
       "location": "Mayahi, Niger",
-      "artworkUrl": "/artwork/laylat-al-qadr.jpg"
+      "artworkUrl": "/artwork/laylat-al-qadr.jpg",
+      "audioUrl": "/audio/laylat-al-qadr.mp3",
+      "nameEs": "Laylat Al-Qadr",
+      "descriptionEs": "Personas rezando durante Laylat Al-Qadr, la Noche del Decreto, en Mayahi, Níger, 2018.",
+      "locationEs": "Mayahi, Níger"
     },
     {
       "id": "lalibela",
@@ -28,7 +31,6 @@
       "lat": 12.031507,
       "lng": 39.044806,
       "category": "people-praying",
-      "audioId": 524174118,
       "tags": [
         "praying",
         "christian",
@@ -37,7 +39,11 @@
       ],
       "location": "Lalibela, Ethiopia",
       "cardImage": "/cards/lalibela.jpg",
-      "artworkUrl": "/artwork/lalibela.jpg"
+      "artworkUrl": "/artwork/lalibela.jpg",
+      "audioUrl": "/audio/lalibela.mp3",
+      "nameEs": "Rezo en Lalibela",
+      "descriptionEs": "Rezando en las iglesias ortodoxas cristianas de Lalibela, Etiopía, el 6 de febrero de 2018.",
+      "locationEs": "Lalibela, Etiopía"
     },
     {
       "id": "bamako-market",
@@ -48,7 +54,6 @@
       "lat": 12.621578,
       "lng": -7.973328,
       "category": "soundscapes",
-      "audioId": 523905291,
       "tags": [
         "soundscape",
         "market",
@@ -56,7 +61,11 @@
         "handcraft"
       ],
       "location": "Bamako, Mali",
-      "artworkUrl": "/artwork/bamako-market.jpg"
+      "artworkUrl": "/artwork/bamako-market.jpg",
+      "audioUrl": "/audio/bamako-market.mp3",
+      "nameEs": "Mercado de Bamako",
+      "descriptionEs": "Paisaje sonoro del mercado central de Bamako, Malí, el 9 de diciembre de 2017.",
+      "locationEs": "Bamako, Malí"
     },
     {
       "id": "kenyan-women",
@@ -67,7 +76,6 @@
       "lat": -1.343213,
       "lng": 36.708455,
       "category": "soundscapes",
-      "audioId": 523947078,
       "tags": [
         "women",
         "singing",
@@ -75,7 +83,11 @@
         "factory"
       ],
       "location": "Nairobi, Kenya",
-      "artworkUrl": "/artwork/kenyan-women.jpg"
+      "artworkUrl": "/artwork/kenyan-women.jpg",
+      "audioUrl": "/audio/kenyan-women.mp3",
+      "nameEs": "Mujeres kenianas cantando",
+      "descriptionEs": "Mujeres kenianas cantando en la fábrica de cuentas de Nairobi antes de rezar durante una pausa del trabajo.",
+      "locationEs": "Nairobi, Kenia"
     },
     {
       "id": "soribou",
@@ -86,7 +98,6 @@
       "lat": 12.939967,
       "lng": -8.658128,
       "category": "soundscapes",
-      "audioId": 597833997,
       "tags": [
         "chatting",
         "eating",
@@ -94,7 +105,11 @@
         "mali"
       ],
       "location": "Soribou, Mali",
-      "artworkUrl": "/artwork/soribou.jpg"
+      "artworkUrl": "/artwork/soribou.jpg",
+      "audioUrl": "/audio/soribou.mp3",
+      "nameEs": "Comiendo en Soribou",
+      "descriptionEs": "Gente charlando mientras come en Soribou, Malí, en noviembre de 2018.",
+      "locationEs": "Soribou, Malí"
     },
     {
       "id": "masai-welcome",
@@ -105,7 +120,6 @@
       "lat": -1.428418,
       "lng": 35.010338,
       "category": "soundscapes",
-      "audioId": 739654618,
       "tags": [
         "masai",
         "welcome",
@@ -116,7 +130,11 @@
       "location": "Masai Mara, Kenya",
       "videoId": "ly341f2eXY0",
       "cardImage": "/cards/masai.jpg",
-      "artworkUrl": "/artwork/masai-welcome.jpg"
+      "artworkUrl": "/artwork/masai-welcome.jpg",
+      "audioUrl": "/audio/masai-welcome.mp3",
+      "nameEs": "Canción de bienvenida masái",
+      "descriptionEs": "Canción de bienvenida masái grabada en el Masai Mara en septiembre de 2019.",
+      "locationEs": "Masai Mara, Kenia"
     },
     {
       "id": "bamako-musicians",
@@ -127,7 +145,6 @@
       "lat": 12.629618,
       "lng": -8.096924,
       "category": "street-music",
-      "audioId": 524372925,
       "tags": [
         "ngoni",
         "shekere",
@@ -136,7 +153,11 @@
         "market"
       ],
       "location": "Bamako, Mali",
-      "artworkUrl": "/artwork/bamako-musicians.jpg"
+      "artworkUrl": "/artwork/bamako-musicians.jpg",
+      "audioUrl": "/audio/bamako-musicians.mp3",
+      "nameEs": "Músicos en el mercado",
+      "descriptionEs": "Un ngoni, un djembe y un shekere tocados en el mercado de Bamako, Malí, el 9 de diciembre de 2017.",
+      "locationEs": "Bamako, Malí"
     },
     {
       "id": "gonder",
@@ -147,7 +168,6 @@
       "lat": 12.620112,
       "lng": 37.465748,
       "category": "street-music",
-      "audioId": 523920162,
       "tags": [
         "gonder",
         "minstrel",
@@ -155,7 +175,11 @@
         "amharic"
       ],
       "location": "Gonder, Ethiopia",
-      "artworkUrl": "/artwork/gonder.jpg"
+      "artworkUrl": "/artwork/gonder.jpg",
+      "audioUrl": "/audio/gonder.mp3",
+      "nameEs": "Juglar de Gonder",
+      "descriptionEs": "Músico callejero grabado en Gonder, Etiopía, el 12 de febrero de 2018.",
+      "locationEs": "Gonder, Etiopía"
     },
     {
       "id": "rueda-de-gaitas",
@@ -166,7 +190,6 @@
       "lat": 4.613898,
       "lng": -74.069846,
       "category": "street-music",
-      "audioId": 718025299,
       "tags": [
         "gaitas",
         "bogota",
@@ -174,7 +197,11 @@
         "colombia"
       ],
       "location": "Bogotá, Colombia",
-      "artworkUrl": "/artwork/rueda-de-gaitas.jpg"
+      "artworkUrl": "/artwork/rueda-de-gaitas.jpg",
+      "audioUrl": "/audio/rueda-de-gaitas.mp3",
+      "nameEs": "Rueda de gaitas",
+      "descriptionEs": "Rueda de bullerengue el 21 de noviembre de 2019, durante el paro nacional en Bogotá.",
+      "locationEs": "Bogotá, Colombia"
     },
     {
       "id": "vilcashuaman",
@@ -185,7 +212,6 @@
       "lat": -13.652993,
       "lng": -73.953524,
       "category": "street-music",
-      "audioId": 769004857,
       "tags": [
         "violin",
         "harp",
@@ -196,7 +222,11 @@
       "location": "Vilcashuamán, Peru",
       "cardImage": "/cards/violin-vilcas.jpg",
       "permalink": "https://soundcloud.com/sounds_of_the_world/orquesta-carnaval-vilcashuaman",
-      "artworkUrl": "/artwork/vilcashuaman.jpg"
+      "artworkUrl": "/artwork/vilcashuaman.jpg",
+      "audioUrl": "/audio/vilcashuaman.mp3",
+      "nameEs": "Orquesta de carnaval",
+      "descriptionEs": "Desfiles durante el carnaval de Vilcashuamán en Perú. Violín y arpa en los interludos, vientos en los estribillos.",
+      "locationEs": "Vilcashuamán, Perú"
     },
     {
       "id": "syrian-guitar",
@@ -207,7 +237,6 @@
       "lat": 40.41,
       "lng": -3.703701,
       "category": "street-music",
-      "audioId": 563815128,
       "tags": [
         "guitar",
         "loopstation",
@@ -215,7 +244,11 @@
         "lavapies"
       ],
       "location": "Lavapiés, Madrid",
-      "artworkUrl": "/artwork/syrian-guitar.jpg"
+      "artworkUrl": "/artwork/syrian-guitar.jpg",
+      "audioUrl": "/audio/syrian-guitar.mp3",
+      "nameEs": "Guitarrista sirio",
+      "descriptionEs": "Mulham, músico sirio, tocando guitarra española con una loop station en la Plaza de Nelson Mandela, Lavapiés, Madrid.",
+      "locationEs": "Lavapiés, Madrid"
     },
     {
       "id": "essaouira",
@@ -226,7 +259,6 @@
       "lat": 31.511199,
       "lng": -9.764262,
       "category": "street-music",
-      "audioId": 523899282,
       "tags": [
         "gnawa",
         "essaouira",
@@ -236,7 +268,11 @@
       "location": "Essaouira, Morocco",
       "videoId": "QZikzsJFsLk",
       "cardImage": "/cards/gnaoua.jpg",
-      "artworkUrl": "/artwork/essaouira.jpg"
+      "artworkUrl": "/artwork/essaouira.jpg",
+      "audioUrl": "/audio/essaouira.mp3",
+      "nameEs": "Festival Gnawa de Essaouira",
+      "descriptionEs": "Apertura del 21.º festival de música gnawa y del mundo en Essaouira, Marruecos.",
+      "locationEs": "Essaouira, Marruecos"
     },
     {
       "id": "kilifi",
@@ -247,7 +283,6 @@
       "lat": -3.714208,
       "lng": 39.798231,
       "category": "street-music",
-      "audioId": 2227752347,
       "tags": [
         "chechemeko",
         "kilifi",
@@ -257,7 +292,11 @@
       ],
       "location": "Kilifi, Kenya",
       "permalink": "https://soundcloud.com/sounds_of_the_world/kilifi-women-song",
-      "artworkUrl": "/artwork/kilifi.jpg"
+      "artworkUrl": "/artwork/kilifi.jpg",
+      "audioUrl": "/audio/kilifi.mp3",
+      "nameEs": "Mujeres de Kilifi cantando",
+      "descriptionEs": "Mujeres tocando y cantando Chechemeko, un ritmo giryama, tras el trabajo en Kilifi. La letra, escrita por el grupo, habla de su mweria: la tradición de ayudarse a cultivar huertos, cosechar y construir casas.",
+      "locationEs": "Kilifi, Kenia"
     },
     {
       "id": "condor",
@@ -268,7 +307,6 @@
       "lat": -15.661753,
       "lng": -71.679861,
       "category": "poems",
-      "audioId": 772815802,
       "tags": [
         "condor",
         "colca",
@@ -278,7 +316,11 @@
       "location": "Colca Canyon, Peru",
       "cardImage": "/cards/condor.jpg",
       "permalink": "https://soundcloud.com/sounds_of_the_world/condor",
-      "artworkUrl": "/artwork/condor.jpg"
+      "artworkUrl": "/artwork/condor.jpg",
+      "audioUrl": "/audio/condor.mp3",
+      "nameEs": "Cóndor",
+      "descriptionEs": "Un poema sobre el cóndor en el Cañón del Colca, Perú, con Yawar Mestas al siku. Poema de Yeison Medina Medina. Fotografía de Sandra Ramirez Giraldo.",
+      "locationEs": "Cañón del Colca, Perú"
     },
     {
       "id": "howler-monkeys",
@@ -289,7 +331,6 @@
       "lat": 3.876929,
       "lng": -76.442785,
       "category": "nature",
-      "audioId": 734770768,
       "tags": [
         "howler",
         "monkeys",
@@ -298,7 +339,11 @@
       ],
       "location": "Reserva Yotoco, Colombia",
       "cardImage": "/cards/spider.jpg",
-      "artworkUrl": "/artwork/howler-monkeys.jpg"
+      "artworkUrl": "/artwork/howler-monkeys.jpg",
+      "audioUrl": "/audio/howler-monkeys.mp3",
+      "nameEs": "Monos aulladores",
+      "descriptionEs": "Monos aulladores en la reserva Yotoco, cerca del lago Calima, Colombia, diciembre de 2019.",
+      "locationEs": "Reserva Yotoco, Colombia"
     },
     {
       "id": "masai-mara-forest",
@@ -309,7 +354,6 @@
       "lat": -0.433269,
       "lng": 36.093521,
       "category": "nature",
-      "audioId": 712197004,
       "tags": [
         "birds",
         "forest",
@@ -317,7 +361,11 @@
         "kenya"
       ],
       "location": "Masai Mara, Kenya",
-      "artworkUrl": "/artwork/masai-mara-forest.jpg"
+      "artworkUrl": "/artwork/masai-mara-forest.jpg",
+      "audioUrl": "/audio/masai-mara-forest.mp3",
+      "nameEs": "Bosque del Masai Mara",
+      "descriptionEs": "Pájaros y bosque en el Masai Mara, Kenia, septiembre de 2019.",
+      "locationEs": "Masai Mara, Kenia"
     },
     {
       "id": "gios-dawn",
@@ -328,7 +376,6 @@
       "lat": 43.487801,
       "lng": -6.741829,
       "category": "nature",
-      "audioId": 617913000,
       "tags": [
         "dawn",
         "birds",
@@ -336,7 +383,11 @@
         "asturias"
       ],
       "location": "Gio, Asturias",
-      "artworkUrl": "/artwork/gios-dawn.jpg"
+      "artworkUrl": "/artwork/gios-dawn.jpg",
+      "audioUrl": "/audio/gios-dawn.mp3",
+      "nameEs": "Amanecer en Gio",
+      "descriptionEs": "Pájaros y un arroyo al amanecer en Gio, Asturias.",
+      "locationEs": "Gio, Asturias"
     },
     {
       "id": "dalol",
@@ -347,7 +398,6 @@
       "lat": 14.242473,
       "lng": 40.299692,
       "category": "nature",
-      "audioId": 772744015,
       "tags": [
         "fumaroles",
         "dallol",
@@ -357,7 +407,11 @@
       "location": "Dallol, Ethiopia",
       "cardImage": "/cards/dalol.jpg",
       "permalink": "https://soundcloud.com/sounds_of_the_world/fumaroles-dalol",
-      "artworkUrl": "/artwork/dalol.jpg"
+      "artworkUrl": "/artwork/dalol.jpg",
+      "audioUrl": "/audio/dalol.mp3",
+      "nameEs": "Fumarolas de Dallol",
+      "descriptionEs": "Fumarolas en Dallol, en la depresión de Danakil, Etiopía. Grabado en marzo de 2018.",
+      "locationEs": "Dallol, Etiopía"
     },
     {
       "id": "maroc-woman",
@@ -368,7 +422,6 @@
       "lat": 31.63,
       "lng": -9.55,
       "category": "street-music",
-      "audioId": 772732222,
       "tags": [
         "woman",
         "singing",
@@ -379,7 +432,11 @@
       "cardImage": "/cards/maroc-woman.jpg",
       "permalink": "https://soundcloud.com/sounds_of_the_world/moroccan-woman-singing",
       "approx": true,
-      "artworkUrl": "/artwork/maroc-woman.jpg"
+      "artworkUrl": "/artwork/maroc-woman.jpg",
+      "audioUrl": "/audio/maroc-woman.mp3",
+      "nameEs": "Mujer marroquí cantando",
+      "descriptionEs": "Una mujer cantando con guitarra en Dalmaghmik, Marruecos, junio de 2018.",
+      "locationEs": "Dalmaghmik, Marruecos"
     }
   ]
 }

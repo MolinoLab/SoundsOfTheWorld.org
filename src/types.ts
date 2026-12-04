@@ -17,12 +17,18 @@ export interface Sound {
   lat: number
   lng: number
   category: CategoryId
-  audioId: number
+  /** Self-hosted file, e.g. `/audio/lalibela.mp3`. */
+  audioUrl: string
   tags: string[]
   artworkUrl: string
   location: string
+  nameEs?: string
+  descriptionEs?: string
+  locationEs?: string
   videoId?: string
   cardImage?: string
+  /** Image-target folder name under `/ar-targets/`, when it differs from `slug`. */
+  arTarget?: string
   permalink?: string
   /** Pin placed from the trip, because the village name did not geocode. */
   approx?: boolean

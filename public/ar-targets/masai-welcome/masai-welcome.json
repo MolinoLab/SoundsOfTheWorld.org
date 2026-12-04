@@ -1,0 +1,23 @@
+{
+  "imagePath": "/ar-targets/masai-welcome/masai-welcome_luminance.jpg",
+  "metadata": null,
+  "name": "masai-welcome",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 240,
+    "width": 1080,
+    "height": 1440,
+    "isRotated": true,
+    "originalWidth": 1080,
+    "originalHeight": 1920
+  },
+  "resources": {
+    "originalImage": "masai-welcome_original.jpg",
+    "croppedImage": "masai-welcome_cropped.jpg",
+    "thumbnailImage": "masai-welcome_thumbnail.jpg",
+    "luminanceImage": "masai-welcome_luminance.jpg"
+  },
+  "created": 1796398115390,
+  "updated": 1796398115390
+}

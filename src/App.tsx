@@ -6,13 +6,15 @@ const GlobeStage = lazy(() =>
 )
 import { NowPlaying } from "./components/NowPlaying"
 import { SidePanel } from "./components/SidePanel"
+import { useLocale } from "./LocaleContext"
 import { isLightMode, modeBasePath } from "./mode"
 import type { CategoryId, Sound, SoundCatalog } from "./types"
 import { CATEGORY_IDS } from "./types"
-import { useSoundcloud } from "./useSoundcloud"
+import { useAudioPlayer } from "./useAudioPlayer"
 
 export default function App() {
   const light = useMemo(() => isLightMode(), [])
+  const { locale, toggleLocale, t } = useLocale()
   const [sounds, setSounds] = useState<Sound[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [enabled, setEnabled] = useState<CategoryId[]>([...CATEGORY_IDS])
@@ -26,18 +28,19 @@ export default function App() {
   const wanderRef = useRef(false)
   const selectedRef = useRef<Sound | null>(null)
   const visibleRef = useRef<Sound[]>([])
+  const queueRef = useRef<string[]>([])
   const focusRef = useRef<(sound: Sound, autoplay: boolean) => void>(() => {})
   const hashed = useRef(false)
 
   const onFinish = useCallback(() => {
     if (!wanderRef.current) return
-    const current = selectedRef.current
     const pool = visibleRef.current
-    if (!current || pool.length === 0) return
-    focusRef.current(pickNext(current, pool), true)
+    if (pool.length === 0) return
+    const next = takeNext(pool, selectedRef.current, queueRef)
+    if (next) focusRef.current(next, true)
   }, [])
 
-  const player = useSoundcloud(onFinish)
+  const player = useAudioPlayer(onFinish)
 
   const visible = useMemo(() => {
     if (!sounds) return []
@@ -48,13 +51,24 @@ export default function App() {
   const selected = sounds?.find((sound) => sound.id === selectedId) ?? null
 
   useEffect(() => {
+    // Active layers changed: rebuild a fresh shuffle for the new pool
+    queueRef.current = shuffleIds(visible.map((sound) => sound.id))
+  }, [visible])
+
+  useEffect(() => {
     selectedRef.current = selected
     visibleRef.current = visible
     focusRef.current = (sound, autoplay) => {
       selectedRef.current = sound
       setSelectedId(sound.id)
+      // Pull this track out of the upcoming queue so it is not repeated soon
+      queueRef.current = queueRef.current.filter((id) => id !== sound.id)
       globeRef.current?.flyTo(sound.lat, sound.lng)
-      player.load(sound.audioId, autoplay)
+      if (autoplay) {
+        wanderRef.current = true
+        setWandering(true)
+      }
+      player.load(sound.audioUrl, autoplay)
     }
   })
 
@@ -70,15 +84,14 @@ export default function App() {
     let cancelled = false
     fetch("/data/sounds.json")
       .then((response) => {
-        if (!response.ok) throw new Error("The archive did not load")
+        if (!response.ok) throw new Error("load")
         return response.json() as Promise<SoundCatalog>
       })
       .then((catalog) => {
         if (!cancelled) setSounds(catalog.sounds)
       })
-      .catch((reason: unknown) => {
-        if (cancelled) return
-        setError(reason instanceof Error ? reason.message : "The archive did not load")
+      .catch(() => {
+        if (!cancelled) setError("load")
       })
     return () => {
       cancelled = true
@@ -123,12 +136,22 @@ export default function App() {
     setWandering(true)
     const current = selectedRef.current
     if (current) {
-      player.play(current.audioId)
+      player.play(current.audioUrl)
       return
     }
     const pool = visibleRef.current
     if (pool.length === 0) return
-    const sound = pool[Math.floor(Math.random() * pool.length)]
+    const sound = takeNext(pool, null, queueRef)
+    if (sound) focusRef.current(sound, true)
+  }
+
+  function stepSound() {
+    const pool = visibleRef.current
+    if (pool.length === 0) return
+    const sound = takeNext(pool, selectedRef.current, queueRef)
+    if (!sound) return
+    wanderRef.current = true
+    setWandering(true)
     focusRef.current(sound, true)
   }
 
@@ -147,11 +170,22 @@ export default function App() {
           ref={globeRef}
           sounds={visible}
           selectedId={selectedId}
+          locale={locale}
           light={light}
           onSelect={(sound) => focusRef.current(sound, true)}
         />
       </Suspense>
       <div className="vignette" />
+
+      <button
+        type="button"
+        className="lang-toggle"
+        onClick={toggleLocale}
+        aria-label={locale === "es" ? t("switchToEn") : t("switchToEs")}
+        title={locale === "es" ? t("switchToEn") : t("switchToEs")}
+      >
+        {locale === "es" ? "EN" : "ES"}
+      </button>
 
       <div className="site-logo" aria-hidden={menuOpen}>
         <img
@@ -173,7 +207,7 @@ export default function App() {
         aria-expanded={menuOpen}
         onClick={() => setMenuOpen((open) => !open)}
       >
-        {menuOpen ? "Close" : "Guide"}
+        {menuOpen ? t("close") : t("guide")}
       </button>
 
       {sounds ? (
@@ -183,7 +217,6 @@ export default function App() {
           enabled={enabled}
           light={light}
           onToggle={toggleCategory}
-          onClose={() => setMenuOpen(false)}
         />
       ) : null}
 
@@ -192,22 +225,26 @@ export default function App() {
         wandering={wandering}
         canWander={Boolean(sounds?.length)}
         onToggleWander={toggleWander}
-        iframeRef={player.iframeRef}
+        onPrev={stepSound}
+        onNext={stepSound}
+        audioRef={player.audioRef}
+        progress={player.progress}
+        onSeek={player.seek}
       />
 
       {!sounds && !error ? (
         <div className="splash" role="status">
           <p className="kicker">Sounds of the World</p>
-          <p>{light ? "Loading the archive." : "Bringing the planet into earshot."}</p>
+          <p>{light ? t("loadingLight") : t("loadingFull")}</p>
         </div>
       ) : null}
 
       {error ? (
         <div className="splash" role="alert">
-          <p className="kicker">Archive</p>
-          <p>{error}</p>
+          <p className="kicker">{t("archive")}</p>
+          <p>{t("loadError")}</p>
           <button type="button" onClick={() => window.location.reload()}>
-            Try again
+            {t("tryAgain")}
           </button>
         </div>
       ) : null}
@@ -215,11 +252,35 @@ export default function App() {
   )
 }
 
-function pickNext(current: Sound, pool: Sound[]): Sound {
-  const sameCategory = pool.filter(
-    (sound) => sound.category === current.category && sound.id !== current.id,
-  )
-  const others = pool.filter((sound) => sound.id !== current.id)
-  const bag = sameCategory.length ? sameCategory : others.length ? others : pool
-  return bag[Math.floor(Math.random() * bag.length)] ?? current
+function shuffleIds(ids: string[]): string[] {
+  const bag = [...ids]
+  for (let i = bag.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const swap = bag[i]
+    bag[i] = bag[j]!
+    bag[j] = swap!
+  }
+  return bag
+}
+
+/** Follow a shuffled queue; only reshuffle when every active track has been heard. */
+function takeNext(
+  pool: Sound[],
+  current: Sound | null,
+  queueRef: { current: string[] },
+): Sound | null {
+  if (pool.length === 0) return null
+  const byId = new Map(pool.map((sound) => [sound.id, sound]))
+  queueRef.current = queueRef.current.filter((id) => byId.has(id) && id !== current?.id)
+
+  if (queueRef.current.length === 0) {
+    const remaining = pool
+      .map((sound) => sound.id)
+      .filter((id) => id !== current?.id)
+    queueRef.current = shuffleIds(remaining.length ? remaining : pool.map((sound) => sound.id))
+  }
+
+  const nextId = queueRef.current.shift()
+  if (!nextId) return current
+  return byId.get(nextId) ?? current
 }

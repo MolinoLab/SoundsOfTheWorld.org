@@ -1,0 +1,222 @@
+:root {
+  color-scheme: dark;
+  --ink: #f3ecdf;
+  --muted: #b3aa9b;
+  --gold: #f6b100;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Outfit", "Avenir Next", "Trebuchet MS", sans-serif;
+  font-family: var(--font-body);
+  background: #05060a;
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #05060a;
+}
+
+button, a { font: inherit; color: inherit; }
+
+button { cursor: pointer; }
+
+#camerafeed {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.yt {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: rgba(5, 6, 10, 0.28);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.yt.is-live {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.yt-frame {
+  width: min(100vw, calc(86dvh * 16 / 9));
+  height: min(86dvh, calc(100vw * 9 / 16));
+  background: #000;
+}
+
+#yt-player,
+#yt-player iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.hint {
+  position: fixed;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+}
+
+.hint[hidden] { display: none !important; }
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  align-items: end;
+  background: #05060a center / cover no-repeat;
+}
+
+.gate[hidden] { display: none !important; }
+
+.gate-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 6, 10, 0.2) 0%, rgba(5, 6, 10, 0.08) 38%, rgba(5, 6, 10, 0.82) 100%);
+}
+
+.gate-copy {
+  position: relative;
+  padding: 0 24px max(36px, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  animation: rise 0.7s ease both;
+}
+
+.brand {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-size: clamp(2rem, 8vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 360;
+  font-size: clamp(1.05rem, 3.4vw, 1.35rem);
+  letter-spacing: 0.01em;
+}
+
+.place {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+#play {
+  width: min(58vw, 196px);
+  height: min(58vw, 196px);
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #1a1200;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  touch-action: manipulation;
+}
+
+#play:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.play-mark {
+  width: 0;
+  height: 0;
+  margin-left: 8px;
+  border-style: solid;
+  border-width: 16px 0 16px 26px;
+  border-color: transparent transparent transparent #1a1200;
+}
+
+#play-label {
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  gap: 16px;
+  padding: 0 28px max(48px, env(safe-area-inset-bottom));
+  text-align: center;
+  background: #05060a center / cover no-repeat;
+}
+
+.fallback::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 6, 10, 0.15), rgba(5, 6, 10, 0.88));
+}
+
+.fallback[hidden] { display: none !important; }
+
+.fallback p,
+.fallback a { position: relative; }
+
+.fallback p {
+  margin: 0;
+  max-width: 26rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.fallback a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(246, 177, 0, 0.7);
+  padding-bottom: 2px;
+}
+
+.credit {
+  position: fixed;
+  z-index: 7;
+  right: 12px;
+  top: max(12px, env(safe-area-inset-top));
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-decoration: none;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-copy { animation: none; }
+}

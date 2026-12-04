@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Sounds of the World</title>
+    <meta
+      name="description"
+      content="Point your camera at a Sounds of the World postcard and the film starts."
+    />
+    <meta name="author" content="b1tdreamer" />
+    <meta name="theme-color" content="#05060a" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/img/180icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;1,9..144,500&family=Outfit:wght@360;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="/xrextras/xrextras.js"></script>
+    <script async src="/xr/xr.js" data-preload-chunks="slam"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+  </head>
+  <body>
+    <canvas id="camerafeed"></canvas>
+
+    <div id="yt" class="yt" aria-hidden="true">
+      <div class="yt-frame">
+        <div id="yt-player"></div>
+      </div>
+    </div>
+
+    <p id="hint" class="hint" hidden></p>
+
+    <section id="gate" class="gate">
+      <div class="gate-shade"></div>
+      <div class="gate-copy">
+        <p id="brand" class="brand"></p>
+        <h1 id="title"></h1>
+        <p id="place" class="place"></p>
+        <button id="play" type="button" disabled>
+          <span class="play-mark" aria-hidden="true"></span>
+          <span id="play-label"></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="fallback" class="fallback" hidden>
+      <p id="fallback-text"></p>
+      <a id="fallback-link" href="/"></a>
+    </section>
+
+    <a
+      id="credit"
+      class="credit"
+      href="https://8thwall.org/"
+      target="_blank"
+      rel="noreferrer"
+    ></a>
+
+    <script type="module" src="/ar/main.ts"></script>
+  </body>
+</html>
