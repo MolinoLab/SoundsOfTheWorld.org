@@ -1,130 +1,38 @@
 # Sounds of the World
 
-Un mapa interactivo creado para compartir la riqueza sonora de nuestro planeta. Descubre diferentes variedades de sonidos, desde lugares cercanos y remotos: sonidos de la naturaleza, música, paisajes sonoros, oraciones y poemas.
+Mapa sonoro del planeta: un globo en 3D con las grabaciones de campo de [b1tdreamer](https://b1tdreamer.me). Cada punto es un lugar. Al pulsarlo, la cámara se acerca y suena la pieza de SoundCloud. Un botón de play recorre la selección y, al terminar una grabación, salta a otra de la misma categoría.
 
-## 🌍 Descripción
+Hay una versión **light** en [`/light/`](/light/): el mismo archivo y la misma interfaz, sin animaciones (sin giro del logo, sin auto-rotación del globo, sin vuelos de cámara ni anillos).
 
-Sounds of the World es una aplicación web que presenta un mapa interactivo del mundo donde los usuarios pueden explorar grabaciones de audio de diferentes lugares del planeta. Cada punto en el mapa representa un sonido único con información sobre su ubicación, fecha, autor y descripción.
+## Cómo se usa
 
-## 🚀 Características
+- **Guide** abre y cierra el menú. `Esc` también lo cierra.
+- Cada categoría se enciende o se apaga. Si no queda ninguna encendida, el globo vuelve a mostrar todo el archivo.
+- Un clic en un punto acerca el planeta y reproduce ese sonido. La foto es la portada de SoundCloud.
+- **Play** empieza el recorrido. Al acabar un tema pasa a otro de la categoría (o de las categorías que estén encendidas). **Pause** detiene el recorrido y el audio.
 
-- **Mapa interactivo**: Visualización de sonidos en un mapa mundial usando Mapbox GL JS
-- **Categorías de sonidos**:
-  - 🎵 **Street Music**: Música callejera de diferentes culturas
-  - 🌿 **Nature Sounds**: Sonidos de la naturaleza
-  - 🏙️ **Soundscapes**: Paisajes sonoros urbanos y rurales
-  - 🙏 **People Praying**: Grabaciones de personas orando
-  - 📝 **Poems**: Poemas en diferentes idiomas y ubicaciones
-- **Reproducción de audio**: Integración con SoundCloud para reproducir los sonidos
-- **Tarjetas de sonido**: Páginas individuales para cada sonido con información detallada
-- **Diseño responsive**: Adaptado para diferentes tamaños de pantalla
+## Datos
 
-## 📁 Estructura del Proyecto
+No hay base de datos. El archivo [`public/data/sounds.json`](public/data/sounds.json) sustituye a MariaDB y a los GeoJSON sueltos. Para añadir una grabación, edita ese JSON y, si hace falta, guarda la portada en `public/artwork/`.
 
-```
-SoundsOfTheWorld.org/
-├── index.html              # Página principal del mapa
-├── indexLayers.html        # Versión alternativa con capas
-├── sound-cards.php         # Página dinámica para tarjetas de sonido individuales
-├── includes/
-│   └── conn.php           # Configuración de conexión a base de datos
-├── geojson/               # Archivos GeoJSON con datos de los puntos del mapa
-│   ├── sounds_of_the_world.geojson
-│   ├── Street music.geojson
-│   ├── Nature.geojson
-│   ├── Soundscapes.geojson
-│   └── People praying.geojson
-├── css/
-│   └── sotw.css          # Estilos principales
-├── js/
-│   ├── sotw.js           # JavaScript principal
-│   ├── sotwP5.js         # Integración con p5.js
-│   └── p5.min.js         # Librería p5.js
-├── img/                  # Imágenes y logos
-├── cards/                # Imágenes de las tarjetas de sonido
-└── soundsoftheworld.sql  # Esquema de base de datos MySQL
+Campos: `id`, `slug`, `name`, `description`, `date`, `lat`, `lng`, `category` (`street-music`, `nature`, `soundscapes`, `people-praying`, `poems`), `audioId`, `tags`, `artworkUrl`, `location`. Opcionales: `videoId`, `cardImage`, `permalink`, `approx`.
+
+## Desarrollo
+
+```bash
+npm install
+npm run dev
 ```
 
-## 🛠️ Tecnologías Utilizadas
+El servidor de desarrollo queda en el puerto **4731**.
 
-- **Frontend**:
-  - HTML5
-  - CSS3 (con media queries para responsive design)
-  - JavaScript (ES5)
-  - Mapbox GL JS v1.5.0
-  - jQuery 3.4.1
-
-- **Backend**:
-  - PHP
-  - MySQL/MariaDB
-
-- **Servicios Externos**:
-  - Mapbox (para el mapa)
-  - SoundCloud (para la reproducción de audio)
-  - YouTube (para videos embebidos)
-
-## 📋 Requisitos
-
-- Servidor web con PHP (versión 7.4 o superior recomendada)
-- Base de datos MySQL/MariaDB (opcional, ver sección de optimización)
-- Acceso a internet para cargar recursos de Mapbox y SoundCloud
-
-## 🔧 Instalación
-
-1. Clona o descarga este repositorio
-2. Configura un servidor web (Apache, Nginx, etc.)
-3. Si usas la base de datos MySQL:
-   - Importa el archivo `soundsoftheworld.sql` en tu base de datos
-   - Configura las credenciales en `includes/conn.php`
-4. Configura el token de acceso de Mapbox en los archivos HTML (actualmente hardcodeado)
-5. Asegúrate de que los archivos GeoJSON estén accesibles
-
-## 🔑 Configuración
-
-### Mapbox Access Token
-
-El token de Mapbox está actualmente hardcodeado en los archivos HTML. Para mayor seguridad, considera moverlo a variables de entorno o un archivo de configuración.
-
-### Base de Datos
-
-Las credenciales de la base de datos están en `includes/conn.php`. **IMPORTANTE**: Cambia estas credenciales antes de desplegar en producción.
-
-```php
-$link = mysqli_connect("localhost", "usuario", "contraseña");
-mysqli_select_db($link, "nombre_base_datos");
+```bash
+npm run build
+npm run preview
 ```
 
-## 📝 Uso
+`dist/` es un sitio estático. Nginx puede servirlo con [`nginx.conf.example`](nginx.conf.example).
 
-1. Abre `index.html` en tu navegador o servidor web
-2. Explora el mapa haciendo clic en los puntos de sonido
-3. Cada punto muestra un popup con información y un reproductor de SoundCloud
-4. Algunos sonidos tienen páginas individuales accesibles a través de `sound-cards.php?p=nombre_tarjeta`
+## Procedencia
 
-## 🎨 Personalización
-
-- **Estilos**: Modifica `css/sotw.css` para cambiar el diseño
-- **Datos del mapa**: Edita los archivos GeoJSON en `geojson/` para agregar o modificar puntos
-- **Tarjetas de sonido**: Los datos se pueden gestionar desde la base de datos o migrar a archivos estáticos (ver archivo de optimización)
-
-## 📄 Licencia
-
-Proyecto creado por [b1tdreamer](http://b1tdreamer.me) bajo licencia Creative Commons.
-
-## 👤 Autor
-
-**b1tdreamer**
-- Website: [b1tdreamer.me](http://b1tdreamer.me)
-- Instagram: [@_soundsoftheworld_](https://instagram.com/_soundsoftheworld_)
-- SoundCloud: [soundsoftheworld](https://soundcloud.com/soundsoftheworld)
-
-## 🔮 Mejoras Futuras
-
-Ver el archivo `optimización y mejoras.md` para propuestas de optimización y mejoras del proyecto.
-
-## ⚠️ Notas de Seguridad
-
-- Las credenciales de la base de datos están expuestas en el código. **NUNCA** subas archivos con credenciales reales a repositorios públicos.
-- Considera usar variables de entorno o archivos de configuración fuera del directorio web para credenciales.
-- El código PHP usa `mysqli_real_escape_string` pero podría beneficiarse de consultas preparadas para mayor seguridad.
-
+Las coordenadas salen del mapa que estaba publicado en Mapbox y de las tarjetas que vivían en MariaDB (`cards`). Las portadas se descargaron del oEmbed de SoundCloud en el momento de la migración.
